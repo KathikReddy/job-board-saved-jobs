@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Board | Discover Opportunities</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: #f5f7fb;
+      color: #172033;
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 22px 6%;
+    }
+
+    .brand {
+      font-size: 23px;
+      font-weight: 750;
+      color: #2563eb;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 36px 24px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      margin: 0 0 8px;
+    }
+
+    .subtitle {
+      color: #64748b;
+      margin-bottom: 28px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    .count {
+      background: #eff6ff;
+      color: #2563eb;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      font: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+    }
+
+    input:focus {
+      outline: 2px solid #93c5fd;
+      border-color: #2563eb;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+    }
+
+    .job-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+
+    .job-card:hover {
+      border-color: #93c5fd;
+    }
+
+    .job-title {
+      font-size: 17px;
+      font-weight: 650;
+      margin: 0 0 7px;
+    }
+
+    .company {
+      color: #64748b;
+      font-size: 14px;
+      margin: 0 0 14px;
+    }
+
+    .job-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      background: #f1f5f9;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .save-button {
+      background: #2563eb;
+      color: white;
+    }
+
+    .save-button:hover:not(:disabled) {
+      background: #1d4ed8;
+    }
+
+    .saved-button {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .remove-button {
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+
+    .remove-button:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    button:disabled {
+      cursor: default;
+      opacity: 0.8;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 3px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 32px 12px;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    #status {
+      min-height: 24px;
+      font-size: 14px;
+      color: #166534;
+      margin: 12px 0;
+    }
+
+    #status.error {
+      color: #b91c1c;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      padding: 24px;
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding: 24px 16px;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">JobBoard</div>
+  </header>
+
+  <main>
+    <h1>Find your next opportunity</h1>
+    <p class="subtitle">
+      Explore internships and save the opportunities that interest you.
+    </p>
+
+    <div id="status" role="status" aria-live="polite"></div>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="jobs-heading">
+        <div class="section-heading">
+          <h2 id="jobs-heading">Available jobs</h2>
+          <span class="count" id="jobs-count">0 jobs</span>
+        </div>
+
+        <input
+          id="search"
+          type="search"
+          aria-label="Search jobs"
+          placeholder="Search by title, company or location"
+        >
+
+        <ul id="jobs">
+          <li class="empty">Loading jobs...</li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="saved-heading">
+        <div class="section-heading">
+          <h2 id="saved-heading">Saved jobs</h2>
+          <span class="count" id="saved-count">0 saved</span>
+        </div>
+
+        <ul id="saved-jobs">
+          <li class="empty">Loading saved jobs...</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    JobBoard · Internship opportunities · Demo listings
+  </footer>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
